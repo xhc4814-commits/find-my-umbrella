@@ -3,28 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Find My Umbrella</title>
-  <link rel="stylesheet" href="style.css">
+  <title>RainPair | Find My Umbrella</title>
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="p5.min.js"></script>
   <script defer src="sketch.js"></script>
 </head>
 <body>
   <main>
-    <nav><b>☂︎ &nbsp; Find My Umbrella</b><a href="#game">Play</a><a href="#demo">Live rack</a><a href="#design">Design</a></nav>
+    <nav><b>☂︎ RainPair</b><a href="#story">The idea</a><a href="#demo">Try it</a><a href="#design">Design</a><a href="#game">Play</a></nav>
     <header class="hero">
       <div id="rain" aria-hidden="true"></div>
       <div class="hero-copy">
         <h1>Find My<br>Umbrella<span>.</span></h1>
-        <p>Three black umbrellas by the café door. Which one is yours? Match your handle sticker to a light on the rack.</p>
-        <a class="action" href="#game">▶ Play Rain Rush</a> <a class="more" href="#demo">Try the rack ↘</a>
+        <p>A smart umbrella stand for cafés and restaurants. One sticker goes on your handle. Its twin stays in your pocket so you can find yours on the way out.</p>
+        <a class="action" href="#demo">Try the rack ↘</a> <a class="more" href="#game">▶ Play Rain Rush</a>
       </div>
-      
     </header>
 
+    <section id="story" class="spread">
+      <div>
+        <span class="eyebrow">The problem</span>
+        <h2>“Mine was the black one.”</h2>
+        <p>You left the only umbrella by the door. An hour later, there are three. You reach for the one on the left. Someone else reaches for it too.</p>
+        <p>Working in restaurants made me think about both sides of that moment. Guests want to get going. The person at the host stand has a line of people waiting and no way to tell whose umbrella is whose.</p>
+      </div>
+      <div class="pair">
+        <span class="eyebrow">The RainPair idea</span>
+        <div class="twins"><span>★ A<small>HANDLE</small></span><span>★ A<small>KEEP</small></span></div>
+        <h3>Keep a match in your pocket.</h3>
+        <p>Each slot has a pair of matching labels. Even if someone moves your umbrella, the mark on its handle travels with it.</p>
+      </div>
+    </section>
+    <section class="how">
+      <h2>From drop-off to pickup</h2>
+      <ol>
+        <li><strong>Pick a free spot</strong>Look for an unlit slot. Take its two labels and stick one on the dry handle. Keep the other.</li>
+        <li><strong>Park your umbrella</strong>Set the tip on the base plate. The pressure holds a button down and the light comes on. You’re free to head inside.</li>
+        <li><strong>Check before you lift</strong>Match your label to the handle. When you lift the umbrella, the button releases and the light goes out. Peel off the sticker.</li>
+      </ol>
+    </section>
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="section-head">
+        <div>
+          <h2 id="demo-title">Try the smart rack</h2>
+          <p id="instructions">Pick an empty slot to store your umbrella.</p>
+        </div>
+        <button id="connect" type="button">Connect Arduino</button>
+      </div>
+
+      <p id="count" aria-live="polite"></p><div id="rack" class="rack"></div>
+      <div class="feedback">
+        <p id="sticker" hidden>Your pickup label <strong id="sticker-symbol"></strong></p>
+        <p id="message" role="status"></p>
+        <button id="reset" type="button">Restart practice</button>
+      </div>
+      <p id="connection" role="status">Practice mode · No Arduino needed</p>
+    </section>
+
+    <section id="design" class="how">
+      <span class="eyebrow">Design process</span>
+      <h2>What if the umbrella pressed the button?</h2>
+      <div class="spread">
+        <div>
+          <h3>One less thing to remember</h3>
+          <p>My first sketch asked guests to tap a button when they arrived and again when they left. Forget the second tap and an empty slot still looks full. That’s why I designed a plate under the umbrella tip to press the switch for you.</p>
+          <h3>Two different questions</h3>
+          <p>“Is this spot taken?” Check the light. “Is this mine?” Check the sticker. A blue star, green clover and red heart each have a letter, so you can match by shape or letter even when the colors look alike.</p>
+        </div>
+        <div>
+          <h3>Inside the prototype</h3>
+          <p>I tested the button by hand on a SparkFun RedBoard. The Arduino code reads three switches and controls three LEDs. Over USB, the p5.js site can show the same rack state. For example, <code>RACK:101</code> means A and C are occupied and B is free.</p>
+          <h3>What I’d test next</h3>
+          <p>Can a lightweight folding umbrella keep the switch down as reliably as a full-size one? I’d also ask guests to return after a few minutes, count how many choose correctly on the first try and watch where they hesitate.</p>
+        </div>
+      </div>
+    </section>
+    <section class="impact">
+      <span class="eyebrow">Why it matters</span>
+      <h2>One mix-up leaves two people in the rain.</h2>
+      <p>Helping guests take the right umbrella could save someone a trip back, spare staff a lost-and-found call and keep a perfectly good umbrella from being replaced. Guests can use the stand without a phone or sharing their name. It’s designed for accidental swaps and doesn’t lock the umbrellas.</p>
+    </section>
     <section id="game" aria-labelledby="gameTitle">
       <div class="section-head"><h2 id="gameTitle">Rain Rush</h2>
       <span id="best">Best score · 0</span></div>
-      <p>It’s closing time at the café. Remember the pickup tickets, then return the umbrellas in order.</p>
+      <p>In this memory game, you’re the café host at closing time. Remember the pickup tickets, then return the umbrellas in order.</p>
       <div class="arcade">
         <div class="hud"><span id="round">Round 1 / 3</span><span id="life">3 lives</span><span id="score">0 pts</span></div>
         <div id="tickets" aria-label="Pickup order"></div>
@@ -38,39 +100,7 @@
       </div>
       <p class="aside">Play with a tap or keys 1, 2, 3. Each round adds a ticket. Use a hint to see the next one for 25 points.</p>
     </section>
-    <section id="demo" aria-labelledby="demo-title">
-      <div class="section-head">
-        <div>
-          <h2 id="demo-title">Try the smart rack</h2>
-          <p id="instructions">Pick an empty slot to store your umbrella.</p>
-        </div>
-        <button id="connect" type="button">Connect Arduino</button>
-      </div>
-
-      <p id="count" aria-live="polite"></p><div id="rack" class="rack"></div>
-      <div class="feedback">
-        <p id="sticker" hidden>Your handle sticker <strong id="sticker-symbol"></strong></p>
-        <p id="message" role="status"></p>
-        <button id="reset" type="button">Restart practice</button>
-      </div>
-      <p id="connection" role="status">Practice mode · No Arduino needed</p>
-    </section>
-
-    <section class="how" aria-labelledby="how-title">
-      <h2 id="how-title">How it works</h2>
-      <ol>
-        <li><strong>Choose a spot.</strong> Look for an unlit slot. Each has a color, letter and symbol.</li>
-        <li><strong>Mark it.</strong> Stick one matching label on the handle and keep its twin. The umbrella presses a switch at the base, lighting the slot.</li>
-        <li><strong>Match it.</strong> Check your label against the handle. Lift your umbrella and the light goes out automatically.</li>
-      </ol>
-      <p class="closing">For cafés, restaurants and shared entrances, a matching pair of labels can save a guest a return trip for a missing umbrella.</p>
-    </section>
-    <section id="design" class="how">
-      <h2>From button to base plate</h2>
-      <p class="closing">My first design asked guests to press a button twice, once to check in and once to check out. What if someone forgot? I moved the switch under the umbrella so the weight of the tip could do both jobs.</p>
-      <p class="closing">In the prototype, a RedBoard reads three switches and controls the matching LEDs. A USB message like <code>RACK:101</code> tells the website that A and C are in use. The light shows occupancy. The paired stickers help you identify your umbrella.</p>
-    </section>
-    <footer>Find My Umbrella &nbsp; / &nbsp; Xuanhong Chen</footer>
+    <footer>RainPair &nbsp; / &nbsp; Find My Umbrella &nbsp; / &nbsp; Xuanhong Chen</footer>
   </main>
   <script defer src="game.js"></script>
 </body>
