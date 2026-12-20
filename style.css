@@ -126,3 +126,12 @@ p+h3{margin-top:28px}
 #demo{margin:0 0 64px}
 @media(max-width:760px){.spread,.how ol{grid-template-columns:1fr;gap:24px}#story{margin-top:36px}.how li{margin:0}.hero-copy{max-width:100%}}
 @media(max-width:345px){.twins span{padding:12px 5%}}
+#catch{margin-top:54px}
+#catch p{margin:10px 0 20px;line-height:1.55}
+#catch a{color:inherit;font-weight:650}
+#sky{position:relative;height:clamp(290px,48vh,440px);background:linear-gradient(#101e45,#36569b 65%,#ae98c4);overflow:hidden;cursor:crosshair}
+#sky.running{touch-action:none}
+#sky canvas{display:block}
+#sky:focus-visible{outline-offset:-3px;outline-color:var(--lime)}
+#startCatch{background:var(--lime);color:var(--ink)}
+#catch .gamebar{gap:18px}

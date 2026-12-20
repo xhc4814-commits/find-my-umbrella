@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RainPair | Find My Umbrella</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script defer src="p5.min.js"></script>
   <script defer src="sketch.js"></script>
 </head>
 <body>
   <main>
-    <nav><b>☂︎ RainPair</b><a href="#story">The idea</a><a href="#demo">Try it</a><a href="#design">Design</a><a href="#game">Play</a></nav>
+    <nav><b>☂︎ RainPair</b><a href="#story">The idea</a><a href="#demo">Try it</a><a href="#design">Design</a><a href="#catch">Play</a></nav>
     <header class="hero">
       <div id="rain" aria-hidden="true"></div>
       <div class="hero-copy">
         <h1>Find My<br>Umbrella<span>.</span></h1>
         <p>A smart umbrella stand for cafés and restaurants. One sticker goes on your handle. Its twin stays in your pocket so you can find yours on the way out.</p>
-        <a class="action" href="#demo">Try the rack ↘</a> <a class="more" href="#game">▶ Play Rain Rush</a>
+        <a class="action" href="#demo">Try the rack ↘</a> <a class="more" href="#catch">▶ Play Rain Catch</a>
       </div>
     </header>
 
@@ -83,6 +83,15 @@
       <h2>One mix-up leaves two people in the rain.</h2>
       <p>Helping guests take the right umbrella could save someone a trip back, spare staff a lost-and-found call and keep a perfectly good umbrella from being replaced. Guests can use the stand without a phone or sharing their name. It’s designed for accidental swaps and doesn’t lock the umbrellas.</p>
     </section>
+    <section id="catch" aria-labelledby="catchTitle">
+      <div class="section-head"><h2 id="catchTitle">Rain Catch</h2><a href="#game">Play Rain Rush ↓</a></div>
+      <p>Move your mouse, drag on the sky or use ← → to catch rain on your umbrella. How much can you collect in 30 seconds?</p>
+      <div class="arcade">
+        <div class="hud"><span id="seconds">30s</span><span id="points">0 pts</span><span id="record">Best 0</span></div>
+        <div id="sky" tabindex="0" role="group" aria-label="Rain Catch playing area. Use left and right arrows to move."></div>
+        <div class="gamebar"><span id="result" role="status">Blue +1 · Gold +5</span><button id="startCatch">Start game</button></div>
+      </div>
+    </section>
     <section id="game" aria-labelledby="gameTitle">
       <div class="section-head"><h2 id="gameTitle">Rain Rush</h2>
       <span id="best">Best score · 0</span></div>
@@ -103,5 +112,6 @@
     <footer>RainPair &nbsp; / &nbsp; Find My Umbrella &nbsp; / &nbsp; Xuanhong Chen</footer>
   </main>
   <script defer src="game.js"></script>
+  <script defer src="catch.js"></script>
 </body>
 </html>
